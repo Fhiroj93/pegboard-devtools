@@ -11,7 +11,7 @@ export function Footer() {
       <div className="footer-top">
         <h2>Made by {site.author.name}</h2>
         <p>
-          He teaches beginners to code at {site.author.brand}. Say hello, or take a free course.
+          Fhiroj teaches beginners to code at {site.author.brand}. Say hello, or take a free course.
         </p>
         <KeyRack />
       </div>
