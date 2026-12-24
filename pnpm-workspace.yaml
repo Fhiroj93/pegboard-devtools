@@ -1,3 +1,9 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+
+# Only the command line of js-beautify uses these two, and the site never loads it.
+# The newer versions close three security advisories.
+overrides:
+  "js-beautify>glob": ^14.0.6
+  "editorconfig>minimatch": ^11.0.8
