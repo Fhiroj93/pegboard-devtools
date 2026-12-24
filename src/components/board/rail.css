@@ -1,0 +1,283 @@
+/* The enamelled steel rail across the top of the board. Its thickness faces down and left, away from the lamp. */
+.board-top {
+  --head: 64px;
+  position: relative;
+  height: var(--head);
+  overflow: clip;
+}
+/* The words in the header sit exactly between two rows of holes. */
+.board-top .holes {
+  left: calc(var(--margin) - var(--p));
+  background-position-y: calc(var(--head) / 2);
+}
+.rail-block {
+  position: relative;
+  z-index: 6;
+}
+.rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  height: 116px;
+  /* The cord hangs in front of the right end. */
+  padding: 0 calc(var(--margin) + 112px) 0 calc(var(--margin) + 26px);
+  color: var(--board-ink);
+  background: var(--rail);
+  box-shadow:
+    inset 0 2px 0 var(--rail-lit),
+    inset 0 -5px 0 var(--rail-wall);
+}
+.rail-line {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  margin-top: -6px;
+  font-size: clamp(2.4rem, 4.7cqw, 5.75rem);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform 0.28s cubic-bezier(0.3, 1.3, 0.5, 1),
+    opacity 0.14s;
+}
+.rail-line label {
+  cursor: text;
+}
+.rail-answer {
+  font-weight: 500;
+}
+.rail-caret {
+  width: 0.09em;
+  height: 0.86em;
+  margin-left: 0.12em;
+  background: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.rail-field {
+  grid-area: 1 / 1;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-martian), monospace;
+  font-stretch: 87.5%;
+  font-size: 1.5rem;
+  white-space: pre;
+  color: var(--board-ink);
+  caret-color: transparent;
+  background: none;
+  border: 0;
+  outline: none;
+  resize: none;
+}
+/* While there is content the field is exactly one line high, so nothing of a second line shows. */
+.rail[data-filled] .rail-field,
+.rail-fold {
+  grid-area: 1 / 1;
+  align-self: start;
+  height: 36px;
+  margin-top: 27px;
+  line-height: 36px;
+}
+.rail-fold {
+  overflow: hidden;
+  font-family: var(--font-martian), monospace;
+  font-stretch: 87.5%;
+  font-size: 1.5rem;
+  white-space: nowrap;
+}
+.rail[data-folded] .rail-field {
+  color: transparent;
+}
+.rail:has(.rail-field:focus-visible) {
+  box-shadow:
+    inset 0 2px 0 var(--rail-lit),
+    inset 0 -5px 0 var(--accent);
+}
+.rail[data-filled] .rail-field {
+  caret-color: var(--accent);
+}
+.rail[data-filled] .rail-field,
+.rail-fold {
+  mask-image: linear-gradient(to right, #000 calc(100% - 70px), transparent);
+  animation: lay-down 0.3s cubic-bezier(0.3, 0, 0.2, 1);
+}
+@keyframes lay-down {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.rail[data-filled] .rail-line {
+  opacity: 0;
+  transform: translateY(-40%);
+}
+.rail-size {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--margin) + 26px);
+  bottom: 17px;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--board-ink) 74%, var(--rail));
+  pointer-events: none;
+}
+.rail-keys {
+  z-index: 2;
+  display: flex;
+  gap: 0.9rem;
+}
+
+/* A key is a small plate with its own thickness. Pressing it pushes the face down onto the side. */
+.key {
+  --depth: 5px;
+  position: relative;
+  min-width: 44px;
+  min-height: 48px;
+  padding: 0 1.35rem;
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--key-ink);
+  background: var(--key);
+  box-shadow:
+    -1px 1px 0 var(--key-wall),
+    -2px 2px 0 var(--key-wall),
+    -3px 3px 0 var(--key-wall),
+    -4px 4px 0 var(--key-wall),
+    -5px 5px 0 var(--key-wall);
+  transition:
+    transform 0.16s cubic-bezier(0.3, 1.8, 0.5, 1),
+    box-shadow 0.16s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.key:hover {
+  transform: translate(1px, -1px);
+}
+.key:active {
+  transform: translate(-4px, 4px);
+  box-shadow: -1px 1px 0 var(--key-wall);
+  transition-duration: 0.05s;
+}
+.key-quiet {
+  --key: var(--lip);
+  --key-ink: var(--lip-ink);
+  --key-wall: var(--rail-wall);
+}
+
+/* The lip folded out under the rail. It holds samples, and later the answer. */
+.lip {
+  position: relative;
+  min-height: 46px;
+  padding: 0 calc(var(--margin) + 26px);
+  color: var(--lip-ink);
+  background: var(--lip);
+}
+.lip::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 11px;
+  background: var(--cast);
+}
+.lip-samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.35rem;
+  min-height: 46px;
+}
+.lip-samples button {
+  min-height: 44px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--accent);
+}
+.lip-samples button:hover {
+  color: var(--lip);
+  background: linear-gradient(var(--lip-ink), var(--lip-ink)) center / 100% 1.75em no-repeat;
+  text-decoration-color: transparent;
+}
+.lip-result:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.75rem;
+  min-height: 46px;
+}
+
+@media (max-width: 1023.98px) {
+  .lip-keys {
+    display: none;
+  }
+}
+@media (max-width: 759.98px) {
+  .board-top {
+    --head: 56px;
+  }
+  .rail {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 0;
+    height: auto;
+    padding: 14px calc(var(--margin) + 14px) 20px;
+  }
+  .rail-line {
+    display: block;
+    margin: 0;
+    font-size: min(14cqw, 5.5rem);
+    line-height: 0.88;
+    white-space: normal;
+  }
+  .rail-ask {
+    display: block;
+  }
+  .rail-answer {
+    display: inline-block;
+    margin-top: 0.22em;
+    font-size: 0.55em;
+    font-weight: 600;
+  }
+  .rail-caret {
+    display: none;
+  }
+  .rail-field,
+  .rail-fold {
+    font-size: 1.1rem;
+  }
+  .rail[data-filled] .rail-field,
+  .rail-fold {
+    margin-top: 6px;
+  }
+  .rail-size {
+    left: calc(var(--margin) + 14px);
+    top: 62px;
+    bottom: auto;
+  }
+  .rail-keys {
+    margin-top: 14px;
+  }
+  .rail-keys .key:last-child {
+    flex: 1;
+  }
+  .lip {
+    padding: 6px calc(var(--margin) + 14px);
+  }
+  .lip-samples {
+    column-gap: 1.1rem;
+  }
+  .lip-long {
+    display: none;
+  }
+}

@@ -1,0 +1,384 @@
+/* The workbench. Trays are pressed into it, keys stand up from it, and the lamp is always at the top right. */
+.bench {
+  --line-height: 22px;
+  padding: 1.5rem clamp(14px, 2.9vw, 46px) 2.75rem;
+  color: var(--ink);
+  background: var(--bench);
+}
+.tray-deep {
+  background: var(--sink);
+  box-shadow:
+    inset -3px 3px 0 var(--line),
+    inset 0 0 0 1px var(--line);
+}
+.bench-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.25rem;
+}
+.bench-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.9rem 1.75rem;
+}
+.bench-extras {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  margin-left: auto;
+}
+.samples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1rem;
+}
+.samples button,
+.word {
+  min-height: 44px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+.samples button:hover,
+.word:hover {
+  color: var(--bench);
+  background: linear-gradient(var(--ink), var(--ink)) center / 100% 1.75em no-repeat;
+  text-decoration-color: transparent;
+}
+.share {
+  position: relative;
+}
+.share-note:not(:empty) {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(21rem, 80vw);
+  padding: 0.8rem 1rem;
+  font-size: 0.97rem;
+  line-height: 1.4;
+  color: var(--bench);
+  background: var(--ink);
+}
+
+/* Keys */
+.press {
+  --face: var(--bench);
+  --wall-to: var(--edge);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 0.95rem;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.1;
+  color: var(--ink);
+  background: var(--face);
+  border: 1.5px solid var(--edge);
+  box-shadow:
+    -1px 1px 0 var(--wall-to),
+    -2px 2px 0 var(--wall-to),
+    -3px 3px 0 var(--wall-to);
+  transition:
+    transform 0.16s cubic-bezier(0.3, 1.8, 0.5, 1),
+    box-shadow 0.16s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.press-main {
+  --wall-to: var(--key-wall);
+  color: var(--key-ink);
+  background: var(--key);
+  border-color: var(--key);
+}
+.press:hover:not(:disabled) {
+  transform: translate(1px, -1px);
+}
+.press:active:not(:disabled) {
+  transform: translate(-3px, 3px);
+  box-shadow: 0 0 0 var(--wall-to);
+  transition-duration: 0.04s;
+}
+.press:disabled {
+  color: var(--soft);
+  border-style: dashed;
+  background: none;
+  box-shadow: none;
+}
+.press[data-done] {
+  color: var(--bench);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+  transform: translate(-3px, 3px);
+}
+@media (pointer: coarse) {
+  .press {
+    min-height: 44px;
+  }
+}
+
+/* One of a few: the chosen key stays down */
+.choice {
+  min-width: 0;
+}
+.choice-label,
+.field > label,
+.ruler > label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.choice-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 2px;
+  padding-left: 3px;
+}
+.choice-key input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.choice-key span {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.85rem;
+  font-weight: 650;
+  line-height: 1.1;
+  background: var(--bench);
+  border: 1.5px solid var(--edge);
+  box-shadow:
+    -1px 1px 0 var(--edge),
+    -2px 2px 0 var(--edge),
+    -3px 3px 0 var(--edge);
+  transition:
+    transform 0.14s,
+    box-shadow 0.14s,
+    background 0.14s;
+}
+.choice-key:hover input:not(:checked) + span {
+  background: var(--sink);
+}
+.choice-key input:checked + span {
+  color: var(--bench);
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+  transform: translate(-3px, 3px);
+}
+.choice-key input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .choice-key span {
+    min-height: 44px;
+  }
+}
+
+/* Yes or no: a hole, and a peg in it */
+.peg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 40px;
+  font-weight: 550;
+}
+.peg input {
+  position: absolute;
+  opacity: 0;
+}
+.peg i {
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sink);
+  box-shadow:
+    inset -2px 2px 0 var(--edge),
+    inset 0 0 0 1.5px var(--edge);
+}
+.peg i::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: -2px 2px 0 var(--edge);
+  transform: translate(7px, -9px) scale(1.35);
+  opacity: 0;
+  transition:
+    transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.1s;
+}
+.peg input:checked + i::after {
+  transform: none;
+  opacity: 1;
+}
+.peg input:focus-visible + i {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.peg:has(input:disabled) {
+  color: var(--soft);
+  cursor: not-allowed;
+}
+
+/* Fields */
+.field {
+  min-width: 0;
+}
+.tray {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  color: var(--ink);
+  background: var(--sink);
+  border: 1.5px solid var(--edge);
+  box-shadow: inset -2px 2px 0 var(--line);
+  border-radius: 0;
+}
+.tray.font-mono {
+  font-size: 0.93rem;
+  font-stretch: 87.5%;
+}
+.tray:focus-visible,
+.tray-deep:focus-visible,
+.editor:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+.tray[aria-invalid] {
+  border-style: dashed;
+  border-color: var(--ink);
+}
+.tray::placeholder,
+.editor-field::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+select.tray {
+  appearance: none;
+  padding-right: 2.2rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(-45deg, transparent 50%, var(--ink) 50%);
+  background-position:
+    right 17px top 52%,
+    right 10px top 52%;
+  background-size: 7px 7px;
+  background-repeat: no-repeat;
+}
+.field-hint,
+.field-wrong {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--soft);
+}
+.field-wrong {
+  font-weight: 650;
+  color: var(--ink);
+}
+
+/* A slider on a steel rule */
+.ruler {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+}
+.ruler output {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.ruler input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  appearance: none;
+  background: repeating-linear-gradient(to right, var(--edge) 0 1px, transparent 1px 5%) 0 100% / 100% 9px no-repeat;
+  cursor: grab;
+}
+.ruler input::-webkit-slider-runnable-track {
+  height: 10px;
+  background: var(--sink);
+  box-shadow:
+    inset -2px 2px 0 var(--line),
+    inset 0 0 0 1.5px var(--edge);
+}
+.ruler input::-moz-range-track {
+  height: 10px;
+  background: var(--sink);
+  box-shadow: inset 0 0 0 1.5px var(--edge);
+}
+.ruler input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 30px;
+  margin-top: -10px;
+  background: var(--key);
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    -1px 1px 0 var(--key-wall),
+    -2px 2px 0 var(--key-wall),
+    -3px 3px 0 var(--key-wall);
+}
+.ruler input::-moz-range-thumb {
+  width: 18px;
+  height: 30px;
+  background: var(--key);
+  border: 0;
+  border-radius: 0;
+  box-shadow: -3px 3px 0 var(--key-wall);
+}
+.ruler input:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 759.98px) {
+  .bench {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.1rem;
+  }
+  /* On a phone the samples come first, then the settings, and sharing comes last. */
+  .bench-bar {
+    display: contents;
+  }
+  .bench-extras {
+    display: contents;
+  }
+  .samples {
+    order: -2;
+    margin-bottom: 0.35rem;
+  }
+  .bench-controls {
+    order: -1;
+    gap: 0.6rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .bench-controls:empty {
+    display: none;
+  }
+  .share {
+    order: 1;
+    margin: 1.25rem 0 0 3px;
+  }
+  .share-note:not(:empty) {
+    right: auto;
+    left: 0;
+  }
+}

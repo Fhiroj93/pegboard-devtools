@@ -1,0 +1,154 @@
+.writing-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin-bottom: 2px;
+  border: 1.5px solid var(--edge);
+  border-bottom: 0;
+  background: var(--line);
+}
+.writing-keys button {
+  flex: 1 0 auto;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 0.6rem;
+  font-weight: 650;
+  background: var(--bench);
+}
+.writing-keys button:hover:not(:disabled) {
+  background: var(--sink);
+}
+.writing-keys button:active:not(:disabled) {
+  color: var(--bench);
+  background: var(--ink);
+}
+.writing-keys button:disabled {
+  color: var(--soft);
+}
+.page {
+  position: relative;
+  height: calc(clamp(17rem, calc(100svh - 25rem), 44rem) + 44px);
+  overflow: auto;
+  padding: 1.25rem 1.5rem 2rem;
+}
+.page > * + * {
+  margin-top: 1rem;
+}
+.page :is(h1, h2, h3, h4) {
+  margin-top: 0.4em;
+  text-wrap: balance;
+}
+.page h1 {
+  font-size: 3rem;
+}
+.page h2 {
+  font-size: 2.1rem;
+}
+.page h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.page h4 {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.page :is(p, li, blockquote, dd) {
+  max-width: 68ch;
+}
+.page :is(ul, ol) {
+  padding-left: 1.5rem;
+  list-style: disc;
+}
+.page ol {
+  list-style: decimal;
+}
+.page li:has(> input) {
+  margin-left: -1.4rem;
+  list-style: none;
+}
+.page li input {
+  margin-right: 0.4rem;
+  accent-color: var(--ink);
+}
+.page a {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.page code {
+  padding: 0.1em 0.3em;
+  font-family: var(--font-martian), monospace;
+  font-size: 0.82em;
+  font-stretch: 87.5%;
+  background: var(--line);
+}
+.page pre {
+  overflow: auto;
+  padding: 0.9rem 1rem;
+  background: var(--bench);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.page pre code {
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  background: none;
+}
+.page table {
+  display: block;
+  overflow-x: auto;
+}
+.page :is(th, td) {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--edge);
+}
+.page th {
+  text-align: left;
+  color: var(--bench);
+  background: var(--ink);
+}
+.page blockquote {
+  padding: 0.7rem 1rem;
+  font-style: italic;
+  background: var(--line);
+}
+.page .alert {
+  font-style: normal;
+  color: var(--key-ink);
+  background: var(--key);
+}
+.page hr {
+  border-top: 3px solid var(--ink);
+}
+.page kbd {
+  padding: 0.05em 0.45em;
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: 650;
+  border: 1.5px solid var(--edge);
+  border-bottom-width: 3px;
+}
+.picture {
+  display: block;
+  padding: 1.5rem 1rem;
+  font-weight: 650;
+  background: repeating-linear-gradient(-45deg, var(--line) 0 2px, transparent 2px 9px);
+  box-shadow: inset 0 0 0 1.5px var(--edge);
+}
+.picture small {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  font-weight: 450;
+}
+@media (max-width: 759.98px) {
+  .writing-keys button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .page {
+    height: 22rem;
+    padding: 1rem;
+  }
+}

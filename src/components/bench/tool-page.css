@@ -1,0 +1,191 @@
+/* Top of a tool page */
+.tool-head .board-inner {
+  position: relative;
+  padding-top: 64px;
+}
+.tool-head .holes,
+.pass .holes {
+  left: calc(var(--margin) - var(--p));
+}
+.tool-head-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: 1fr auto;
+  column-gap: calc(var(--p) * 1);
+  height: calc(5 * var(--p));
+  padding: 0 calc(var(--margin) + var(--p)) 0 calc(var(--margin) + var(--p));
+}
+.tool-head .hung {
+  grid-row: 1 / 3;
+}
+.tool-head h1 {
+  grid-area: 1 / 2;
+  align-self: end;
+  font-size: clamp(2.6rem, 6.4cqw, 6.4rem);
+  line-height: 0.86;
+}
+.tool-head p {
+  grid-area: 2 / 2 / 3 / 4;
+  align-self: start;
+  margin: 0.55rem 0 calc(var(--p) * 0.55);
+  font-size: clamp(1.05rem, 1.45cqw, 1.35rem);
+  font-weight: 550;
+  line-height: 1.3;
+}
+.tool-head h1,
+.tool-head p,
+.pass h2,
+.pass-name {
+  justify-self: start;
+  background: var(--board);
+  box-shadow: 0 0 0 4px var(--board);
+}
+.pin {
+  grid-area: 1 / 3;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  font-weight: 650;
+  background: var(--board);
+}
+.pin svg {
+  width: 16px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  rotate: 35deg;
+  transition: rotate 0.2s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.pin[aria-pressed="true"] svg {
+  fill: currentColor;
+  rotate: 0deg;
+}
+
+/* A piece of board with the tools that can go on with the result */
+.pass .board-inner {
+  position: relative;
+  padding: calc(var(--p) * 1) calc(var(--margin) + var(--p)) calc(var(--p) * 1);
+}
+.pass h2 {
+  position: relative;
+  z-index: 2;
+  display: table;
+  height: calc(var(--p) * 1);
+  font-size: clamp(1.7rem, 2.6cqw, 2.4rem);
+  line-height: 1;
+}
+.pass ul {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: var(--p);
+}
+.pass-link {
+  display: block;
+  padding-top: var(--p);
+}
+.pass-name {
+  position: relative;
+  display: table;
+  height: var(--p);
+  margin-left: calc(var(--p) * 0.2);
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: max(16px, calc(var(--p) * 0.6));
+  font-weight: 800;
+  line-height: var(--p);
+}
+.pass-link:hover .outline-line,
+.pass-link:focus-visible .outline-line {
+  stroke: var(--board-ink);
+}
+
+/* What is worth knowing about the subject */
+.notes {
+  display: grid;
+  gap: 1rem 3rem;
+  padding: 3rem clamp(14px, 2.9vw, 46px) 3.5rem;
+  color: var(--ink);
+  background: var(--bench);
+}
+.notes h2 {
+  font-size: 2.6rem;
+}
+.notes dl {
+  display: grid;
+  gap: 1.5rem 3rem;
+}
+.notes dt {
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.notes dd {
+  max-width: 62ch;
+  margin-top: 0.3rem;
+}
+@media (min-width: 900px) {
+  .notes {
+    grid-template-columns: 17rem 1fr;
+  }
+  .notes dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 759.98px) {
+  .tool-head .board-inner {
+    padding-top: 56px;
+  }
+  .tool-head-row {
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: calc(4 * var(--p)) auto;
+    height: auto;
+    padding-bottom: 14px;
+  }
+  .tool-head .hung {
+    grid-row: 1;
+  }
+  .tool-head h1 {
+    align-self: center;
+    font-size: clamp(2.2rem, 11.5cqw, 3.4rem);
+  }
+  .tool-head p {
+    grid-area: 2 / 1 / 3 / 4;
+    margin: 0.6rem 0 0;
+  }
+  .pin {
+    align-self: center;
+    font-size: 0;
+  }
+}
+
+/* From the board to a tool: the plate flies, the bench comes up from below. */
+::view-transition-group(.fly) {
+  z-index: 5;
+  animation-duration: 0.46s;
+  animation-timing-function: cubic-bezier(0.32, 1.22, 0.42, 1);
+}
+::view-transition-old(.fly),
+::view-transition-new(.fly) {
+  width: 100%;
+  height: 100%;
+  animation-duration: 0.2s;
+}
+::view-transition-new(.rise) {
+  animation: rise 0.42s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+@keyframes rise {
+  from {
+    transform: translateY(38vh);
+  }
+}

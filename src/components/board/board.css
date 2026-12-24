@@ -1,0 +1,453 @@
+/*
+ * The board. Everything is measured in --p, the distance from one hole to the next, which is always a
+ * whole number of pixels so that every hole is equally sharp. It is registered as a length: the browser
+ * then works it out once for the whole board, and not again for each of the 700 places that use it.
+ */
+@property --p {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 32px;
+}
+/* On small pieces of board the holes keep this distance while --p follows the size of the letterform. */
+@property --pitch {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 32px;
+}
+@property --margin {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.board {
+  --cols: 44;
+  position: relative;
+  overflow: clip;
+  container-type: inline-size;
+  color: var(--board-ink);
+  background: var(--board);
+}
+.board-inner {
+  --pitch: var(--p);
+  --p: min(44px, calc(100cqw / var(--cols)));
+  --margin: calc((100cqw - var(--cols) * var(--p)) / 2);
+}
+@supports (width: round(down, 10.5px, 1px)) {
+  .board-inner {
+    --p: min(44px, round(down, calc(100cqw / var(--cols)), 1px));
+    --margin: round(down, calc((100cqw - var(--cols) * var(--p)) / 2), 1px);
+  }
+}
+@media (max-width: 1023.98px) {
+  .board {
+    --cols: 30;
+  }
+}
+@media (max-width: 599.98px) {
+  .board {
+    --cols: 18;
+  }
+}
+
+.holes {
+  --r: calc(var(--p) * 0.135);
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--margin) * -1 - var(--p));
+  width: calc(100cqw + 2 * var(--p));
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, var(--hole) calc(var(--r) - 0.5px), transparent calc(var(--r) + 0.5px)),
+    radial-gradient(circle at calc(50% - var(--p) * 0.03) calc(50% + var(--p) * 0.04), var(--rim) calc(var(--r) - 0.5px), transparent calc(var(--r) + 0.5px));
+  background-size: var(--p) var(--p);
+  z-index: 1;
+}
+
+.board-frame {
+  --rows: 46;
+  position: relative;
+  isolation: isolate;
+  width: calc(var(--cols) * var(--p));
+  height: calc(var(--rows) * var(--p));
+  margin-left: var(--margin);
+}
+@media (max-width: 1023.98px) {
+  .board-frame {
+    --rows: 70;
+  }
+}
+@media (max-width: 599.98px) {
+  .board-frame {
+    --rows: 120;
+  }
+}
+
+/* Paint on the bare board */
+.paint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.paint-line {
+  stroke: var(--faint);
+  stroke-width: 0.14;
+}
+.paint-word {
+  fill: var(--faint);
+}
+.paint-mask {
+  fill: var(--board);
+}
+.paint-medium,
+.paint-narrow {
+  display: none;
+}
+@media (max-width: 1023.98px) {
+  .paint-wide {
+    display: none;
+  }
+  .paint-medium {
+    display: block;
+  }
+}
+@media (max-width: 599.98px) {
+  .paint-medium {
+    display: none;
+  }
+  .paint-narrow {
+    display: block;
+  }
+}
+
+/* One tool. The list item has no size of its own: it is the point where the left hook goes in. */
+.spot {
+  --x: var(--wx);
+  --y: var(--wy);
+  --label-x: var(--wl);
+  --label-y: var(--wt);
+  --label-shift: var(--we);
+  position: absolute;
+  left: calc((var(--x) + 0.5) * var(--p));
+  top: calc((var(--y) + 0.5) * var(--p));
+}
+@media (max-width: 1023.98px) {
+  .spot {
+    --x: var(--mx);
+    --y: var(--my);
+    --label-x: var(--ml);
+    --label-y: var(--mt);
+    --label-shift: var(--me);
+  }
+}
+@media (max-width: 599.98px) {
+  .spot {
+    --x: var(--nx);
+    --y: var(--ny);
+    --label-x: var(--nl);
+    --label-y: var(--nt);
+    --label-shift: var(--ne);
+  }
+}
+
+.outline-art,
+.plate {
+  position: absolute;
+  left: calc(var(--gl) * var(--p));
+  top: calc(var(--gt) * var(--p));
+  width: calc(var(--gw) * var(--p));
+  height: calc(var(--gh) * var(--p));
+}
+.outline-art {
+  overflow: visible;
+}
+.outline-line {
+  fill: none;
+  stroke: var(--paint);
+  stroke-width: 46;
+  stroke-linejoin: round;
+}
+.outline-gap {
+  fill: var(--board);
+  stroke: var(--board);
+  stroke-width: 22;
+  stroke-linejoin: round;
+}
+.spot-name {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--label-x) * var(--p));
+  top: calc(var(--label-y) * var(--p));
+  transform: translate(var(--label-shift), -50%);
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: max(14px, calc(var(--p) * 0.62));
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  /* Painted over whatever was there before. */
+  background: var(--board);
+  box-shadow: 0 0 0 3px var(--board);
+}
+
+/* A tool on a small piece of board */
+.hung {
+  position: relative;
+  display: block;
+  flex: none;
+  width: calc(var(--w) * var(--pitch));
+  height: calc(var(--h) * var(--pitch));
+}
+.hung-origin {
+  position: absolute;
+  display: block;
+}
+
+/* The plate. Its transform belongs to the engine; CSS only fades it and moves its shadow. */
+.plate {
+  z-index: 2;
+  /* Drawn ahead of time, so lifting forty of them at once does not cost a frame. */
+  will-change: opacity;
+  transform: translate3d(0, 0, 0);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transform-origin: calc(var(--gl) * -1 * var(--p)) calc(var(--gt) * -1 * var(--p));
+  transition:
+    opacity 0.2s ease-out,
+    scale 0.42s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.plate-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plate-face {
+  fill: var(--plate);
+}
+.plate-side {
+  fill: var(--wall);
+}
+.plate-cast {
+  fill: var(--cast);
+  translate: -9px 13px;
+  transition: translate 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.plate[data-lifted] {
+  z-index: 5;
+}
+/* In flight the browser may stretch the picture it already has. It is drawn sharply again on arrival. */
+.plate[data-flying] {
+  will-change: opacity, transform;
+}
+.plate[data-lifted] .plate-cast {
+  translate: -34px 52px;
+}
+.hooks {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: var(--p);
+  height: var(--p);
+  overflow: visible;
+  pointer-events: none;
+}
+.hook-face {
+  fill: var(--hook);
+}
+.hook-wall {
+  fill: var(--hook-wall);
+}
+
+/* Something fits: the rest of the board steps back and only its outlines stay. */
+.board-frame[data-matched] .plate:not([data-lifted]) {
+  opacity: 0;
+  scale: 0.9;
+  transition-duration: 0.18s, 0.22s;
+  transition-timing-function: ease-in;
+}
+/* One thin coat of board colour over all the paint, instead of fading 43 outlines one by one. */
+.veil {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background: var(--board);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.board-frame[data-matched] .veil {
+  opacity: 0.42;
+}
+/* The names step back too. Pointing at an outline, or moving the focus to it, shows its name again. */
+.board-frame[data-matched] .spot-link:not(:hover, :focus-visible) .spot-name {
+  opacity: 0;
+}
+
+/* Hover and focus: the painted outline lights up, because the plate itself is busy swinging. */
+.spot-link:hover .outline-line,
+.spot-link:focus-visible .outline-line {
+  stroke: var(--board-ink);
+}
+.spot-link:focus-visible {
+  outline: none;
+}
+.spot-link:focus-visible .spot-name {
+  color: var(--board);
+  background: var(--board-ink);
+  box-shadow: 0 0 0 5px var(--board-ink);
+}
+.board-frame[data-holding],
+.board-frame[data-holding] * {
+  cursor: grabbing;
+}
+.ghost {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.ghost .outline-line {
+  stroke: var(--board-ink);
+}
+@keyframes paint-outline {
+  from {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+  }
+}
+.spot[data-fresh] .outline-line {
+  animation: paint-outline 0.9s 0.1s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+}
+.board-reset {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: calc(var(--p) * 0.4);
+  translate: -50% 0;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  font-weight: 650;
+  color: var(--board);
+  background: var(--board-ink);
+}
+
+/* Tools that were called to the rail */
+.rod {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  width: 5px;
+  margin-left: -2.5px;
+  background: linear-gradient(to right, var(--hook-wall) 40%, var(--hook) 40%);
+  transform-origin: top;
+  animation: rod-down 0.3s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+}
+.rod::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  bottom: -7px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--hook);
+}
+@keyframes rod-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+.tag {
+  position: absolute;
+  z-index: 7;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  filter: drop-shadow(-6px 8px 0 var(--cast));
+}
+.tag::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -1px;
+  top: -2px;
+  width: 2px;
+  height: 27px;
+  background: var(--hook);
+}
+.tag-paper {
+  position: absolute;
+  left: calc(var(--tag-width) / -2);
+  top: 14px;
+  width: var(--tag-width);
+  padding: 25px 16px 14px;
+  color: #1c1a17;
+  background: #f2f3f0;
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%, 0 18px);
+}
+.tag-paper::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: var(--board);
+}
+.tag-name {
+  display: block;
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.tag[data-best] .tag-name {
+  font-size: 1.9rem;
+}
+.tag-reason {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+.tag[data-best] .tag-reason {
+  font-size: 1.06rem;
+}
+@media (max-width: 599.98px) {
+  /* The second and third tool hang in a narrow chain. */
+  .tag:not([data-best]) .tag-paper {
+    padding: 23px 11px 10px;
+  }
+  .tag:not([data-best]) .tag-name {
+    font-size: 1.15rem;
+  }
+  .tag:not([data-best]) .tag-reason {
+    font-size: 0.88rem;
+  }
+}
+.tag-key {
+  display: inline-block;
+  margin-top: 9px;
+  padding: 2px 9px 3px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f2f3f0;
+  background: #1c1a17;
+}
+.tag-key::before {
+  content: "Enter";
+}
+@media (hover: none) {
+  .tag-key::before {
+    content: "Tap to open";
+  }
+}

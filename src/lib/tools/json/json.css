@@ -1,0 +1,57 @@
+.under-status code {
+  font-family: var(--font-martian), monospace;
+  font-size: 0.85rem;
+  font-stretch: 87.5%;
+  overflow-wrap: anywhere;
+}
+.tree-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9ch;
+  height: var(--line-height);
+  padding-right: 14px;
+  white-space: pre;
+  cursor: default;
+}
+.tree-row > * {
+  position: relative;
+}
+.tree-key {
+  font-weight: 700;
+}
+.tree-row[data-found] .tree-key {
+  color: var(--key-ink);
+  background: var(--key);
+  box-shadow: 0 0 0 3px var(--key);
+}
+.tree-row:hover {
+  background: var(--line);
+}
+.tree-row[aria-selected="true"],
+.tree-row[aria-selected="true"] * {
+  color: var(--bench);
+  background: var(--ink);
+}
+.tree-fold {
+  position: absolute;
+  width: 20px;
+  height: 22px;
+  margin-left: -16px;
+  cursor: pointer;
+}
+.tree-fold::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 7px;
+  border: 5px solid transparent;
+  border-top: 7px solid currentColor;
+  border-bottom: 0;
+}
+.tree-fold[data-folded]::before {
+  rotate: -90deg;
+}
+.tree .tree-row {
+  margin-left: 8px;
+}

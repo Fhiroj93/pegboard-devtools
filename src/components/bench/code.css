@@ -1,0 +1,167 @@
+/* Code that you write */
+.editor,
+.code {
+  --code-height: clamp(17rem, calc(100svh - 25rem), 44rem);
+  font-family: var(--font-martian), monospace;
+  font-size: 13px;
+  font-stretch: 87.5%;
+  line-height: var(--line-height);
+}
+.editor {
+  position: relative;
+  overflow: hidden;
+}
+.editor-field {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: var(--code-height);
+  padding: 10px 14px 10px calc(var(--digits) + 26px);
+  overflow: auto;
+  overflow-y: scroll;
+  font: inherit;
+  font-stretch: inherit;
+  line-height: inherit;
+  white-space: pre;
+  tab-size: 2;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  outline: none;
+  resize: none;
+}
+.editor[data-wrap] .editor-field {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.editor-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  color: var(--soft);
+  pointer-events: none;
+}
+.editor-numbers {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding-top: 10px;
+}
+.editor-number {
+  display: block;
+  height: var(--line-height);
+  width: calc(var(--digits) + 14px);
+  text-align: right;
+}
+.editor-number[data-wrong],
+.editor-mirror > [data-wrong]::before {
+  color: var(--bench);
+  background: var(--ink);
+}
+.editor-mirror {
+  padding: 10px 14px 10px calc(var(--digits) + 26px);
+  overflow-y: scroll;
+  scrollbar-color: transparent transparent;
+  color: transparent;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.editor-mirror > div {
+  position: relative;
+}
+.editor-mirror > div::before {
+  content: attr(data-number);
+  position: absolute;
+  left: calc(-1 * var(--digits) - 26px);
+  width: calc(var(--digits) + 14px);
+  text-align: right;
+  color: var(--soft);
+}
+.editor-keys {
+  position: absolute;
+  right: 20px;
+  bottom: 8px;
+  padding: 3px 10px;
+  font-family: var(--font-hanken);
+  font-size: 0.85rem;
+  font-stretch: normal;
+  line-height: 1.4;
+  color: var(--bench);
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+}
+.editor:has(.editor-field:focus-visible:not(:placeholder-shown)) .editor-keys {
+  animation: tell 4s 0.6s backwards;
+}
+.editor-keys[data-free] {
+  opacity: 1;
+}
+@keyframes tell {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  8%,
+  80% {
+    opacity: 1;
+  }
+}
+
+/* Code that you read */
+.code {
+  height: calc(var(--code-height));
+  overflow: auto;
+}
+.code-all {
+  position: relative;
+  padding: 10px 0;
+  box-sizing: content-box;
+}
+.code-line {
+  display: flex;
+  min-height: var(--line-height);
+}
+.code-number {
+  position: sticky;
+  left: 0;
+  flex: none;
+  width: calc(var(--digits) + 26px);
+  padding-right: 12px;
+  text-align: right;
+  color: var(--soft);
+  background: var(--sink);
+  user-select: none;
+}
+.code-text {
+  padding-right: 14px;
+  white-space: pre;
+}
+.code[data-wrap] .code-text {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code-name,
+.code-word {
+  font-weight: 700;
+}
+.code-string {
+  color: var(--accent);
+}
+.code-soft {
+  color: var(--soft);
+}
+.code-more {
+  color: var(--soft);
+}
+
+@media (max-width: 759.98px) {
+  .editor,
+  .code {
+    --code-height: 17rem;
+    font-stretch: 75%;
+  }
+}
