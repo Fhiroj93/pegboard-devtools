@@ -1,7 +1,7 @@
 {
   "name": "pegboard-devtools",
   "version": "1.0.0",
-  "description": "Paste anything and Pegboard picks the right tool. More than 40 free developer tools that run in your browser.",
+  "description": "Paste anything and Pegboard picks the right tool. More than 30 free developer tools that run in your browser.",
   "license": "MIT",
   "private": true,
   "author": "Fhiroj Shaik (https://github.com/Fhiroj93)",
@@ -23,6 +23,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
+    "cut": "node scripts/cut-glyphs.mjs",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
   },
   "dependencies": {
@@ -30,7 +31,6 @@
     "dompurify": "^3.5.2",
     "js-beautify": "^2.0.3",
     "marked": "^18.4.4",
-    "motion": "15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -143,13 +143,15 @@ interface OutputPaneProps {
   /** Shown while there is nothing yet. */
   empty?: ReactNode;
   actions?: ReactNode;
+  /** Starts with long lines wrapped. Right for results that are one long line. */
+  wrapped?: boolean;
   className?: string;
   children?: ReactNode;
 }
 
 /** The place where the result lies. When there is no result it says why. */
-export function OutputPane({ title, text, language, file, type, trouble, input, empty = "The result appears here.", actions, className, children }: OutputPaneProps) {
-  const [wrap, setWrap] = useFlag("result-wrap");
+export function OutputPane({ title, text, language, file, type, trouble, input, empty = "The result appears here.", actions, wrapped, className, children }: OutputPaneProps) {
+  const [wrap, setWrap] = useFlag("result-wrap", wrapped);
   const tooLong = lineCount(text) > WRAP_LIMIT;
   return (
     <Pane

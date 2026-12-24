@@ -2,10 +2,12 @@
 export const site = {
   name: "Pegboard",
   title: "Pegboard: free developer tools in one place",
-  description: "Paste anything and Pegboard picks the right tool. More than 40 free developer tools that run in your browser.",
+  description: "Paste anything and Pegboard picks the right tool. More than 30 free developer tools that run in your browser.",
   /** The address of the live site, used for link previews and the sitemap. */
   url: "https://pegboard-devtools.vercel.app",
   repo: "https://github.com/Fhiroj93/pegboard-devtools",
+  /** Where empty outlines on the board lead to. */
+  contributing: "https://github.com/Fhiroj93/pegboard-devtools/blob/main/CONTRIBUTING.md",
   author: {
     name: "Fhiroj Shaik",
     brand: "Learn with Fhiroj",

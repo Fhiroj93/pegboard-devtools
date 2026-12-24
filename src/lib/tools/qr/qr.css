@@ -1,0 +1,46 @@
+.qr {
+  display: grid;
+  gap: 1.75rem clamp(1.5rem, 4vw, 4rem);
+}
+@media (min-width: 900px) {
+  .qr {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+/* A thick plate with the code printed on it */
+.qr-plate {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-width: 40rem;
+  margin-left: 9px;
+  color: var(--soft);
+  background: var(--sink);
+  box-shadow:
+    -2px 2px 0 var(--key-wall),
+    -4px 4px 0 var(--key-wall),
+    -6px 6px 0 var(--key-wall),
+    -8px 8px 0 var(--key-wall),
+    0 0 0 1px var(--line);
+}
+.qr-plate svg {
+  width: 100%;
+  height: 100%;
+}
+.qr-plate p {
+  max-width: 24ch;
+  text-align: center;
+}
+.qr-colour {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 550;
+}
+.qr-colour input {
+  width: 52px;
+  height: 44px;
+  padding: 3px;
+  background: var(--sink);
+  border: 1.5px solid var(--edge);
+}

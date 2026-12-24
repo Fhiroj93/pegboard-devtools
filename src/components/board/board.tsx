@@ -104,7 +104,7 @@ export function Board({ front, chosen }: BoardProps) {
       </p>
       {(Object.keys(groups) as Group[]).map((group) => (
         <ul key={group} aria-label={groups[group]} aria-describedby="board-help">
-          {toolsIn(group).map(({ id }) => (
+          {toolsIn(group).map((id) => (
             <Spot key={id} id={id} boards={boards} fresh={fresh === id} />
           ))}
         </ul>

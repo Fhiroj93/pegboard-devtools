@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState, type KeyboardEvent, type RefObject, type TextareaHTMLAttributes } from "react";
 import { typeIn } from "@/lib/text/typing";
+import { useEarlyText } from "./use-early-text";
 import { LINE, useLineWindow } from "./use-line-window";
 import "./code.css";
 
@@ -40,6 +41,7 @@ export function CodeEditor({ label, value, onChange, wrap = "off", wrongLine, fi
   const count = useMemo(() => countLines(value), [value]);
   const wrapped = wrap === "on" && count <= EDIT_WRAP_LIMIT;
   const { first, last, top } = useLineWindow(box, count);
+  useEarlyText(box, value, onChange);
 
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
     if (event.key === "Escape") return setFree(true);

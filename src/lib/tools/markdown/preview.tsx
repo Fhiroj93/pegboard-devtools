@@ -28,6 +28,9 @@ function makeSafe(html: string): string {
     link.setAttribute("target", "_blank");
     link.setAttribute("rel", "noreferrer");
   }
+  // Boxes of a task list have no words of their own, and long code has to scroll with the keyboard too.
+  for (const task of clean.querySelectorAll("input")) task.setAttribute("aria-label", task.hasAttribute("checked") ? "Done" : "Not done");
+  for (const code of clean.querySelectorAll("pre")) code.setAttribute("tabindex", "0");
   const box = document.createElement("div");
   box.append(clean);
   return box.innerHTML;

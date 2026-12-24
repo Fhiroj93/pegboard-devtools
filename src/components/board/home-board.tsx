@@ -1,11 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
-import { rail, useRail } from "@/lib/store/rail";
+import { useEffect, useRef } from "react";
+import { site } from "@/config/site";
+import { loadDetection, rail, useRail } from "@/lib/store/rail";
 import type { ToolId } from "@/lib/tools/registry";
 import { Board } from "./board";
 import { Rail } from "./rail";
+import { useClearHoles } from "./use-clear-holes";
 
 const isField = (target: EventTarget | null) => target instanceof HTMLElement && target.closest("input, textarea, select, [contenteditable]") !== null;
 
@@ -21,9 +23,12 @@ async function takeFrom(data: DataTransfer | null) {
 export function HomeBoard() {
   const state = useRail();
   const router = useRouter();
+  const note = useRef<HTMLDivElement>(null);
+  useClearHoles(note);
 
   // Paste and drop work anywhere on the page, without looking for the line first.
   useEffect(() => {
+    void loadDetection();
     const onPaste = (event: ClipboardEvent) => {
       if (isField(event.target)) return;
       event.preventDefault();
@@ -60,6 +65,12 @@ export function HomeBoard() {
         </div>
         <Rail state={state} onOpen={open} />
         <Board front={state.guesses} chosen={state.chosen} />
+        <div className="board-end" ref={note}>
+          <div className="holes" />
+          <p data-clear="">
+            An empty outline is a tool that nobody has built yet. <a href={site.contributing}>Build one</a>
+          </p>
+        </div>
       </div>
     </section>
   );

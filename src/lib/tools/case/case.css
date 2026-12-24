@@ -1,0 +1,36 @@
+@media (min-width: 900px) {
+  .case-panes {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+}
+.cases {
+  display: grid;
+}
+.cases li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1.5px solid var(--edge);
+}
+/* The name of each case is written in that case, and is the label at the same time. */
+.cases b {
+  display: block;
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: clamp(1.7rem, 3.1vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1;
+}
+.cases span {
+  display: block;
+  max-height: 9.5rem;
+  margin-top: 0.4rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  font-family: var(--font-martian), monospace;
+  font-size: 0.93rem;
+  font-stretch: 87.5%;
+  white-space: pre-wrap;
+  color: var(--accent);
+}

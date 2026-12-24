@@ -1,0 +1,72 @@
+.plain-head .board-inner {
+  position: relative;
+  padding: 6.5rem calc(var(--margin) + var(--p)) calc(1.5 * var(--p));
+}
+.plain-head .holes {
+  left: calc(var(--margin) - var(--p));
+}
+.plain-words {
+  position: relative;
+  z-index: 1;
+}
+.plain-words > * {
+  display: table;
+}
+.plain-head h1 {
+  max-width: 14ch;
+  font-size: clamp(3.4rem, 9.4cqw, 9rem);
+  line-height: 0.86;
+}
+.plain-line {
+  max-width: 40rem;
+  margin-top: 1rem;
+  font-size: clamp(1.1rem, 1.6cqw, 1.4rem);
+  font-weight: 550;
+}
+/* The outline of a tool that is not there */
+.plain-outline {
+  margin: 0 0 calc(var(--p) * 0.5) -0.03em;
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: clamp(11rem, 34cqw, 30rem);
+  font-weight: 900;
+  line-height: 0.8;
+  color: var(--board);
+  -webkit-text-stroke: clamp(5px, 0.6cqw, 9px) var(--paint);
+  paint-order: stroke fill;
+}
+.plain-body {
+  display: grid;
+  gap: 2.25rem;
+  padding-block: 3rem 4rem;
+}
+.plain-body h2 {
+  font-size: 2.3rem;
+}
+.plain-body section {
+  display: grid;
+  gap: 0.6rem 3rem;
+}
+.plain-body section p {
+  max-width: 62ch;
+}
+.plain-body section p + p {
+  margin-top: 0.8rem;
+}
+.plain-body a:not(.press) {
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.plain-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+@media (min-width: 900px) {
+  .plain-body section {
+    grid-template-columns: 17rem 1fr;
+  }
+}

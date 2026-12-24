@@ -1,4 +1,4 @@
-import { isToolId, type ToolId } from "@/lib/tools/registry";
+import { isBuilt, type ToolId } from "@/lib/tools/registry";
 import { Store } from "./store";
 
 interface Visits {
@@ -10,7 +10,7 @@ const KEY = "pegboard-visits";
 const NONE: Visits = { recent: [], pinned: [] };
 const RECENT_LIMIT = 6;
 
-const onlyIds = (list: unknown) => (Array.isArray(list) ? list.filter((id): id is ToolId => typeof id === "string" && isToolId(id)) : []);
+const onlyIds = (list: unknown) => (Array.isArray(list) ? list.filter((id): id is ToolId => typeof id === "string" && isBuilt(id)) : []);
 
 function load(): Visits {
   if (typeof localStorage === "undefined") return NONE;

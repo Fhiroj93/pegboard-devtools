@@ -1,0 +1,53 @@
+.groups {
+  margin-top: 2rem;
+}
+.groups h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+.groups-table {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  max-width: 62rem;
+  margin: 1rem 0 0.75rem;
+  text-align: center;
+}
+.groups-table > * {
+  min-width: 0;
+  font-style: normal;
+}
+.groups-byte {
+  grid-column: span 8;
+  padding: 0.3rem 0;
+  font-weight: 650;
+  border-bottom: 3px solid var(--ink);
+}
+.groups-byte[data-odd] {
+  border-bottom-color: var(--accent);
+}
+.groups-table i {
+  padding: 0.7rem 0;
+  font-family: var(--font-martian), monospace;
+  font-size: clamp(0.7rem, 1.4vw, 1.1rem);
+  background: var(--sink);
+}
+.groups-table i[data-odd] {
+  background: var(--line);
+}
+.groups-table b {
+  grid-column: span 6;
+  padding: 0.25rem 0 0.35rem;
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--bench);
+  background: var(--ink);
+}
+.groups-table b[data-odd] {
+  color: var(--key-ink);
+  background: var(--key);
+}
+.groups p {
+  max-width: 68ch;
+}

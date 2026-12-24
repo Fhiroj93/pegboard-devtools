@@ -38,7 +38,7 @@
   .row dd {
     grid-area: 2 / 1;
   }
-  .row .press {
+  .row .row-copy {
     grid-area: 1 / 2 / 3 / 3;
   }
   .row-value {

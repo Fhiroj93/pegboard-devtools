@@ -1,0 +1,138 @@
+/* The board above ends in a saw cut. Its teeth travel while you scroll. */
+.saw {
+  position: relative;
+  z-index: 3;
+  height: 20px;
+  margin-bottom: -20px;
+  background: var(--board);
+  mask: linear-gradient(to bottom right, #000 49%, transparent 51%) 0 0 / 30px 20px repeat-x;
+}
+@supports (animation-timeline: scroll()) {
+  .saw {
+    animation: saw linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes saw {
+  to {
+    mask-position: 900px 0;
+  }
+}
+
+.chain .board-inner {
+  position: relative;
+  padding: calc(3 * var(--p)) calc(var(--margin) + var(--p)) calc(2.5 * var(--p));
+}
+.chain .holes {
+  left: calc(var(--margin) - var(--p));
+}
+.chain-words {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(20rem, 34rem);
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--p) calc(2 * var(--p));
+}
+.chain-words h2 {
+  max-width: 11ch;
+  font-size: clamp(3rem, 7.6cqw, 7.6rem);
+  line-height: 0.86;
+}
+.chain-words p {
+  font-size: clamp(1.08rem, 1.5cqw, 1.3rem);
+  font-weight: 500;
+}
+.chain-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--p);
+  margin-top: var(--p);
+}
+.station-head {
+  display: flex;
+  gap: calc(var(--p) * 0.5);
+  height: calc((var(--deep) + 0.35) * var(--p));
+}
+.station-link:hover .outline-line,
+.station-link:focus-visible .outline-line {
+  stroke: var(--board-ink);
+}
+.station h3 {
+  display: table;
+  padding: 0.35rem 0.8rem 0.25rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--board);
+  background: var(--board-ink);
+}
+.station :is(.editor, .code) {
+  --line-height: 22px;
+  --code-height: 248px;
+  color: var(--ink);
+}
+.station .editor:has(:focus-visible) {
+  outline: 3px solid var(--board-ink);
+  outline-offset: 3px;
+}
+.station-note {
+  min-height: 1.9rem;
+  padding-top: 0.4rem;
+  font-weight: 650;
+}
+
+/* Painted on the board like the outlines. A change runs through it as solid colour. */
+.arrow {
+  flex: 1;
+  min-width: 0;
+  height: calc(1.25 * var(--p));
+  margin-top: calc(1.25 * var(--p));
+  overflow: hidden;
+}
+.arrow-paint {
+  fill: var(--board);
+  stroke: var(--paint);
+  stroke-width: 3.5;
+}
+.arrow-run {
+  fill: var(--board-ink);
+  animation: run-along 0.75s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+.arrow-run[data-back] {
+  animation-name: run-back;
+}
+@keyframes run-along {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  45% {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes run-back {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  45% {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@media (max-width: 899.98px) {
+  .chain-words,
+  .chain-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .station :is(.editor, .code) {
+    --code-height: 204px;
+  }
+}

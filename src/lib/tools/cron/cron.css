@@ -1,0 +1,99 @@
+/* The schedule itself is the headline. */
+.cron-line {
+  width: 100%;
+  padding: 0.12em 0.3em 0.16em;
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: clamp(2.6rem, 9.5vw, 8rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--sink);
+  border: 1.5px solid var(--edge);
+  box-shadow: inset -3px 3px 0 var(--line);
+  word-spacing: 0.12em;
+}
+.cron-line:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+.cron-words {
+  max-width: 30ch;
+  margin: 1.1rem 0 0.35rem;
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: clamp(1.9rem, 4.2vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  text-wrap: balance;
+}
+.cron-boards {
+  display: grid;
+  gap: 1.75rem 1.5rem;
+  margin-top: 2rem;
+}
+@media (min-width: 1000px) {
+  .cron-boards {
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+  }
+  .cron-minute {
+    grid-column: span 12;
+  }
+  .cron-hour {
+    grid-column: span 8;
+  }
+  .cron-day {
+    grid-column: span 8;
+  }
+  .cron-month,
+  .cron-weekday {
+    grid-column: span 6;
+  }
+}
+.cron-field header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+  min-height: 44px;
+}
+.cron-field h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.cron-field code {
+  overflow-wrap: anywhere;
+  font-family: var(--font-martian), monospace;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+.cron-field .word {
+  margin-left: auto;
+}
+.cron-pegs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 0.35rem 0;
+  padding: 0.75rem 0.6rem;
+  color: var(--board-ink);
+  background: var(--board);
+}
+.cron-runs {
+  margin-top: 2.25rem;
+}
+.cron-runs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 0.55rem 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.cron-runs li + li {
+  border-top: 1px solid var(--line);
+}
+.cron-runs li:first-child {
+  font-weight: 700;
+}
+.cron-runs span {
+  color: var(--soft);
+}

@@ -37,6 +37,7 @@ export interface Content {
 /** Puts content on another tool's bench, so it is there when that page opens. */
 export function handOver(id: ToolId, { text, file }: Content) {
   const bench = benchOf(id);
-  bench.write({ ...bench.read(), input: text });
+  // New content decides its own direction again.
+  bench.write({ ...bench.read(), input: text, from: "", mode: "" });
   fileOf(id).write(file);
 }

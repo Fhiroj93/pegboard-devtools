@@ -28,7 +28,9 @@
   --shadow-*: initial;
 }
 
-:root {
+/* A .swap section wears the colours of the other theme. */
+:root,
+[data-theme="dark"] .swap {
   --board: #ff5a1f;
   --board-ink: #1c1a17;
   --paint: #c23c06;
@@ -61,7 +63,8 @@
   --key-wall: #a83605;
 }
 
-[data-theme="dark"] {
+[data-theme="dark"],
+.swap {
   --board: #1c1a17;
   --board-ink: #f2f3f0;
   --paint: #5a5146;

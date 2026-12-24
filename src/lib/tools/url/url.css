@@ -1,0 +1,91 @@
+.pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 5px;
+  margin: 1.25rem 0 0;
+  padding-left: 4px;
+}
+.piece {
+  display: flex;
+  flex-direction: column-reverse;
+  min-width: 0;
+  max-width: 100%;
+}
+.piece dt {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+.piece small {
+  font-size: 1em;
+  font-weight: 400;
+  color: var(--soft);
+}
+.piece dd {
+  padding: 0.65rem 0.75rem;
+  overflow-wrap: anywhere;
+  font-family: var(--font-martian), monospace;
+  font-size: 1.02rem;
+  font-stretch: 80%;
+  line-height: 1.45;
+  color: var(--bench);
+  background: var(--ink);
+  box-shadow:
+    -1px 1px 0 var(--edge),
+    -2px 2px 0 var(--edge),
+    -3px 3px 0 var(--edge);
+}
+.piece:is([data-part="host"], [data-part="query"]) dd {
+  color: var(--key-ink);
+  background: var(--key);
+  box-shadow:
+    -1px 1px 0 var(--key-wall),
+    -2px 2px 0 var(--key-wall),
+    -3px 3px 0 var(--key-wall);
+}
+.piece:is([data-part="login"], [data-part="port"], [data-part="fragment"]) dd {
+  color: var(--ink);
+  background: var(--sink);
+}
+.params {
+  margin-top: 2rem;
+}
+.params header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+.params h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+.params li {
+  display: grid;
+  grid-template-columns: auto minmax(6rem, 1fr) minmax(0, 2.6fr) auto;
+  align-items: center;
+  gap: 0.35rem 0.7rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.params li p {
+  grid-column: 2 / -1;
+  font-size: 0.97rem;
+  color: var(--soft);
+}
+.params li[data-off] .tray {
+  color: var(--soft);
+  text-decoration: line-through;
+}
+@media (max-width: 759.98px) {
+  .params li {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .params li > .tray + .tray {
+    grid-area: 2 / 2 / 3 / 4;
+  }
+  .params li > .press {
+    grid-area: 1 / 3;
+  }
+}

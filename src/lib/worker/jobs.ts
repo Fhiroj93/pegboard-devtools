@@ -9,6 +9,12 @@ export const jobs = {
   "json-yaml": async () => (await import("@/lib/tools/json-yaml/logic")).convertYaml,
   "json-csv": async () => (await import("@/lib/tools/json-csv/logic")).convertCsv,
   "json-xml": async () => (await import("@/lib/tools/json-xml/logic")).convertXml,
+  "json-to-types": async () => (await import("@/lib/tools/json-to-types/logic")).writeTypes,
+  base64: async () => (await import("@/lib/tools/base64/logic")).workBase64,
+  compare: async () => (await import("@/lib/tools/compare/logic")).compare,
+  lines: async () => (await import("@/lib/tools/lines/logic")).workLines,
+  "mock-data": async () => (await import("@/lib/tools/mock-data/logic")).makeData,
+  "svg-jsx": async () => (await import("@/lib/tools/svg-jsx/logic")).convertSvg,
   "json-toml": async () => (await import("@/lib/tools/json-toml/logic")).convertToml,
 };
 

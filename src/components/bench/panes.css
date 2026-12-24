@@ -1,13 +1,4 @@
 /* Trays with a title */
-.panes {
-  display: grid;
-  gap: 1.75rem 1.5rem;
-}
-@media (min-width: 900px) {
-  .panes {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
 .pane {
   display: flex;
   flex-direction: column;
@@ -42,7 +33,7 @@
   font-size: 0.97rem;
   color: var(--soft);
 }
-.pane-foot > :last-child {
+.pane-foot > :last-child:not(:first-child) {
   margin-left: auto;
 }
 .pane-empty {

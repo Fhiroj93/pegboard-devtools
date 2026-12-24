@@ -1,0 +1,45 @@
+.entities {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+.entities h2 {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+.entities .field {
+  max-width: 24rem;
+}
+.entities ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 1px;
+  padding: 1px;
+}
+.entities button {
+  display: grid;
+  justify-items: center;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.7rem 0.25rem 0.6rem;
+  background: var(--bench);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.entities button b {
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.entities button span {
+  font-family: var(--font-martian), monospace;
+  font-size: 0.75rem;
+  font-stretch: 75%;
+}
+.entities button:hover,
+.entities button[data-done] {
+  color: var(--bench);
+  background: var(--ink);
+}
+.entities button:focus-visible {
+  outline-offset: -3px;
+}

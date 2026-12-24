@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { useEarlyText } from "@/components/bench/use-early-text";
 import { samples } from "@/lib/samples";
 import { rail } from "@/lib/store/rail";
 import { tools, type ToolId } from "@/lib/tools/registry";
@@ -28,6 +29,7 @@ export function Rail({ state, onOpen }: RailProps) {
   // Text with line breaks does not fit a line, so the rail shows the start of it without them.
   const folded = text.includes("\n") ? text.slice(0, 400).replace(/\s+/g, " ").trim() : null;
   const best = guesses[chosen];
+  useEarlyText(field, text, (early) => rail.type(early));
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Escape" && filled) rail.clear();

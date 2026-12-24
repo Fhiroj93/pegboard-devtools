@@ -1,4 +1,4 @@
-import { detect, detectFile, type Guess } from "@/lib/detect";
+import type { Guess } from "@/lib/detect/guess";
 import type { ToolId } from "@/lib/tools/registry";
 import { handOver, type Content } from "./bench";
 import { Store, useStore } from "./store";
@@ -16,6 +16,10 @@ const EMPTY: RailState = { text: "", file: null, guesses: [], chosen: 0, last: n
 const TYPING_PAUSE = 130;
 
 const TEXT_LIMIT = 8_000_000;
+
+/** The rules can read a dozen formats, so they come in a file of their own, right after the page has started. */
+let detection: typeof import("@/lib/detect") | null = null;
+export const loadDetection = async () => void (detection = await import("@/lib/detect"));
 
 async function readIfText(file: File): Promise<string> {
   if (file.size > TEXT_LIMIT) return "";
@@ -71,8 +75,9 @@ class Rail extends Store<RailState> {
   }
 
   private look() {
+    if (!detection) return void loadDetection().then(() => this.look());
     const { text, file } = this.read();
-    this.change({ guesses: file ? detectFile(file, text) : detect(text, new Date()), chosen: 0 });
+    this.change({ guesses: file ? detection.detectFile(file, text) : detection.detect(text, new Date()), chosen: 0 });
   }
 
   private change(part: Partial<RailState>) {

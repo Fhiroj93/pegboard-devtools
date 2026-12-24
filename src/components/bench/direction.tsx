@@ -1,6 +1,7 @@
 "use client";
 
 import { benchOf } from "@/lib/store/bench";
+import { Button } from "./buttons";
 import { Choice } from "./controls";
 import { useField, useToolId } from "./tool-context";
 
@@ -35,5 +36,42 @@ export function DirectionChoice<Side extends string>({ names, from, result }: Di
         { value: second, label: `${names[second]} to ${names[first]}` },
       ]}
     />
+  );
+}
+
+export type Mode = "encode" | "decode";
+
+/**
+ * For encoders. Any text can be encoded, even text that is encoded already, so the guess only counts until
+ * the visitor presses one of the keys.
+ */
+export function useMode(guess: (text: string) => Mode | null): Mode {
+  const [text] = useField("input");
+  const [asked] = useField("mode");
+  return asked === "encode" || asked === "decode" ? asked : (guess(text) ?? "encode");
+}
+
+export function ModeChoice({ mode, words = { encode: "Encode", decode: "Decode" } }: { mode: Mode; words?: Readonly<Record<Mode, string>> }) {
+  const [, write] = useField("mode");
+  return (
+    <Choice
+      label="What to do"
+      value={mode}
+      onChange={write}
+      options={[
+        { value: "encode", label: words.encode },
+        { value: "decode", label: words.decode },
+      ]}
+    />
+  );
+}
+
+/** Takes the result back to the left side and turns the direction round. */
+export function SwapButton({ mode, result }: { mode: Mode; result: string }) {
+  const bench = benchOf(useToolId());
+  return (
+    <Button disabled={!result} onClick={() => bench.write({ ...bench.read(), input: result, mode: mode === "encode" ? "decode" : "encode" })}>
+      Swap
+    </Button>
   );
 }

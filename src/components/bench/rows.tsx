@@ -24,7 +24,9 @@ export function Rows({ rows, label, className = "" }: { rows: readonly Row[]; la
             <span className="row-value">{shown ?? (value || <span className="code-soft">nothing</span>)}</span>
             {note && <span className="row-note">{note}</span>}
           </dd>
-          <CopyButton text={value} disabled={!value} label={`Copy ${name}`} />
+          <dd className="row-copy">
+            <CopyButton text={value} disabled={!value} label={`Copy ${name}`} />
+          </dd>
         </div>
       ))}
     </dl>

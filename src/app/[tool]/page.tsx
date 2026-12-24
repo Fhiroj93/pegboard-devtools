@@ -4,18 +4,18 @@ import { ViewTransition } from "react";
 import { ToolProvider } from "@/components/bench/tool-context";
 import { ToolHead } from "@/components/bench/tool-head";
 import { notes } from "@/lib/tools/notes";
-import { isToolId, toolIds, tools } from "@/lib/tools/registry";
+import { builtIds, isBuilt, tools } from "@/lib/tools/registry";
 import { ToolView } from "@/lib/tools/views";
 
 /** All addresses are known, so every page is made when the site is built. */
 export const ensureStatic = "navigation";
 /** The plate flies from the board onto this page, so the page has to arrive complete and not in two steps. */
 export const instant = false;
-export const generateStaticParams = () => toolIds.map((tool) => ({ tool }));
+export const generateStaticParams = () => builtIds.map((tool) => ({ tool }));
 
 export async function generateMetadata({ params }: PageProps<"/[tool]">): Promise<Metadata> {
   const { tool } = await params;
-  if (!isToolId(tool)) return {};
+  if (!isBuilt(tool)) return {};
   const { title, line } = tools[tool];
   return {
     title,
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: PageProps<"/[tool]">): Promis
 
 export default async function ToolPage({ params }: PageProps<"/[tool]">) {
   const { tool } = await params;
-  if (!isToolId(tool)) notFound();
+  if (!isBuilt(tool)) notFound();
   return (
     <main id="main" key={tool}>
       <ToolHead id={tool} />

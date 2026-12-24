@@ -1,0 +1,84 @@
+.hole-peg {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 44px;
+}
+.hole-peg i {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--hole);
+  box-shadow: 1px -1px 0 1px var(--rim);
+}
+.hole-peg i::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 64% 34%, var(--peg-shine, #47423a) 0 18%, transparent 19%) var(--plate);
+  box-shadow:
+    -1px 1px 0 var(--wall),
+    -2px 2px 0 var(--wall),
+    -3px 3px 0 var(--wall),
+    -4px 4px 0 var(--wall);
+  opacity: 0;
+  transform: translate(9px, -13px) scale(1.25);
+  transition:
+    transform 0.22s cubic-bezier(0.3, 1.7, 0.5, 1),
+    opacity 0.09s;
+}
+[data-theme="dark"] .hole-peg i::after {
+  --peg-shine: #ffa27c;
+}
+.hole-peg[aria-checked="true"] i::after {
+  opacity: 1;
+  transform: none;
+}
+.hole-peg:hover:not(:disabled) i {
+  box-shadow: 0 0 0 3px var(--board-ink);
+}
+.hole-peg:active:not(:disabled) i::after {
+  transform: scale(0.92);
+  transition-duration: 0.05s;
+}
+.hole-peg:focus-visible {
+  outline-color: var(--board-ink);
+  outline-offset: -2px;
+}
+.bit-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 292px), 1fr));
+  gap: 0.9rem 1.5rem;
+  padding: 1.1rem 1.25rem 0.8rem;
+  color: var(--board-ink);
+  background: var(--board);
+}
+.bit-byte {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.bit-byte + .bit-byte {
+  box-shadow: -0.75rem 0 0 -0.67rem var(--paint);
+}
+.bit {
+  display: grid;
+  justify-items: center;
+}
+.bit small {
+  font-size: 0.8rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+/* The first part is painted, the rest is bare board. */
+.bit[data-part="first"] {
+  background: linear-gradient(var(--paint), var(--paint)) center / 100% 46px no-repeat;
+}
+@media (max-width: 759.98px) {
+  .bit-board {
+    padding-inline: 0.5rem;
+  }
+}

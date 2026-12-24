@@ -7,6 +7,9 @@
   font-stretch: 87.5%;
   line-height: var(--line-height);
 }
+.short-pane :is(.editor, .code) {
+  --code-height: 11rem;
+}
 .editor {
   position: relative;
   overflow: hidden;
@@ -132,7 +135,8 @@
   padding-right: 12px;
   text-align: right;
   color: var(--soft);
-  background: var(--sink);
+  /* Covers the text that scrolls under it, but not the edge of the tray. */
+  background: linear-gradient(var(--sink), var(--sink)) 1px 0 / 100% 100% no-repeat;
   user-select: none;
 }
 .code-text {

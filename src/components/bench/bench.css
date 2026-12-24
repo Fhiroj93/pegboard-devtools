@@ -41,11 +41,17 @@
 .samples button,
 .word {
   min-height: 44px;
+  /* Room for the solid background on hover, without moving anything. */
+  margin-inline: -6px;
+  padding-inline: 6px;
   font-weight: 650;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-decoration-color: var(--accent);
   text-underline-offset: 4px;
+}
+.samples {
+  padding-right: 6px;
 }
 .samples button:hover,
 .word:hover {
@@ -132,7 +138,7 @@
   min-width: 0;
 }
 .choice-label,
-.field > label,
+.field > label:not(.peg),
 .ruler > label {
   display: block;
   margin-bottom: 0.35rem;
@@ -236,6 +242,17 @@
 .peg:has(input:disabled) {
   color: var(--soft);
   cursor: not-allowed;
+}
+
+/* Two trays next to each other, or one above the other */
+.panes {
+  display: grid;
+  gap: 1.75rem 1.5rem;
+}
+@media (min-width: 900px) {
+  .panes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
 }
 
 /* Fields */

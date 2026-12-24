@@ -1,0 +1,19 @@
+@media (min-width: 1000px) {
+  .mock-panes {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  }
+}
+.columns li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 0.4rem 0.6rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.columns .column-gaps {
+  grid-column: 2;
+  color: var(--soft);
+}
+.columns .column-value {
+  grid-column: 1;
+}

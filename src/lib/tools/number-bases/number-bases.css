@@ -1,0 +1,83 @@
+.base-row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem 1.25rem;
+  padding: 0.55rem 0;
+  border-top: 1.5px solid var(--line);
+}
+.base-row:last-child {
+  border-bottom: 1.5px solid var(--line);
+}
+.base-row label:not(:empty),
+.base-row .field {
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.base-row .field label {
+  margin: 0;
+}
+.base-field {
+  field-sizing: content;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-martian), monospace;
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  font-stretch: 80%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  resize: none;
+  color: var(--ink);
+  background: none;
+  border: 0;
+}
+.base-field::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.base-row[data-typed] .base-field {
+  background: var(--sink);
+  box-shadow:
+    inset -2px 2px 0 var(--line),
+    inset 0 0 0 1.5px var(--edge);
+}
+.base-field:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 0;
+}
+.base-wrong {
+  grid-column: 2 / -1;
+  padding: 0.6rem 0.9rem;
+  color: var(--bench);
+  background: var(--ink);
+}
+.base-bits {
+  margin-top: 1.75rem;
+}
+.base-bits h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+@media (max-width: 759.98px) {
+  .base-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+  .base-row label:not(:empty) {
+    font-size: 1.3rem;
+  }
+  .base-field {
+    grid-area: 2 / 1;
+  }
+  .base-row .press {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .base-wrong {
+    grid-column: 1 / -1;
+  }
+}

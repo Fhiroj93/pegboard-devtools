@@ -1,0 +1,79 @@
+.mode {
+  display: grid;
+  align-items: center;
+  gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+}
+@media (min-width: 860px) {
+  .mode {
+    grid-template-columns: auto minmax(20rem, 34rem);
+    justify-content: space-between;
+  }
+}
+/* The three digits are the largest letters on the site. */
+.mode-number {
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: clamp(9rem, 33vw, 30rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.76;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 759.98px) {
+  .mode-number {
+    margin-top: 1rem;
+  }
+}
+.mode-board {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1.4fr) repeat(3, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 0.4rem 0;
+  padding: 1rem 0.75rem 1.2rem;
+  color: var(--board-ink);
+  background: var(--board);
+}
+.mode-board b {
+  font-weight: 700;
+}
+.mode-board .mode-who {
+  justify-self: start;
+  padding-left: 0.35rem;
+  line-height: 1.15;
+}
+.mode-board .hole-peg {
+  min-height: 72px;
+}
+.mode-board .hole-peg i {
+  scale: 1.45;
+}
+.mode-words {
+  margin-top: 1.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.usual-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.25rem 2rem;
+}
+.usual-modes button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 0.5rem;
+  margin-left: -0.5rem;
+  text-align: left;
+}
+.usual-modes button b {
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: 2.1rem;
+  font-weight: 900;
+}
+.usual-modes button:hover,
+.usual-modes button[aria-pressed="true"] {
+  color: var(--bench);
+  background: var(--ink);
+}

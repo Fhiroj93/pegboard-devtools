@@ -1,0 +1,17 @@
+/* One id across the whole bench. Its size follows the width, so it stays on one line on wide screens. */
+.big-id {
+  padding: 0.55em 0.6em 0.6em;
+  overflow-wrap: anywhere;
+  font-family: var(--font-martian), monospace;
+  font-size: clamp(1.15rem, 3.35vw, 3.6rem);
+  font-stretch: 75%;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--key-ink);
+  background: var(--key);
+  box-shadow:
+    -2px 2px 0 var(--key-wall),
+    -4px 4px 0 var(--key-wall),
+    -6px 6px 0 var(--key-wall);
+  user-select: all;
+}

@@ -29,7 +29,12 @@ export class FrontTag {
       rod.style.left = `${place.x + (i ? reach : -reach)}px`;
       rod.style.height = `${place.y}px`;
     });
+    const string = place.x - reach + this.knot[0] * place.scale * pitch;
+    const left = Math.max(place.from, Math.min(place.to - place.tagWidth, string - place.tagWidth / 2));
+    // The string may leave the middle of the tag, but not its upper edge between the two cut corners.
+    const before = Math.max(26, Math.min(place.tagWidth - 26, string - left));
     this.paper.style.setProperty("--tag-width", `${Math.round(place.tagWidth)}px`);
+    this.paper.style.setProperty("--tag-hole", `${Math.round(before)}px`);
     if (!still && this.lastX === null) this.spin = place.x % 2 > 1 ? 2.2 : -2.2;
   }
 

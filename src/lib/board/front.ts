@@ -6,6 +6,9 @@ export interface FrontPlace {
   scale: number;
   /** Room for the paper tag under the tool. */
   tagWidth: number;
+  /** The column it hangs in. A tag stays inside, or it would cover the words of the next one. */
+  from: number;
+  to: number;
 }
 
 interface FrontTool {
@@ -44,7 +47,7 @@ function onDesk(tools: FrontTool[], { width, height }: Room): FrontPlace[] {
   return tools.map((tool, i) => {
     const column = (width - edge * 2) * shares[i];
     const scale = fit(tool, column * (i ? 0.78 : 0.86), i ? tall * (i === 1 ? 0.66 : 0.52) : tall, 0.45, i ? 2.3 : 3);
-    const place = { x: left + (column - tool.width * scale) / 2 + tool.hookX * scale, y: RODS[i] + tool.hookY * scale, scale, tagWidth: clamp(column - 40, 170, i ? 250 : 340) };
+    const place = { x: left + (column - tool.width * scale) / 2 + tool.hookX * scale, y: RODS[i] + tool.hookY * scale, scale, tagWidth: clamp(column - 40, 170, i ? 250 : 340), from: left, to: left + column };
     left += column;
     return place;
   });
@@ -60,11 +63,11 @@ function onPhone(tools: FrontTool[], { width, height }: Room): FrontPlace[] {
   return tools.map((tool, i) => {
     if (i === 0) {
       const scale = fit(tool, main * 0.92, tall, 0.4, 3);
-      return { x: edge + (main - tool.width * scale) / 2 + tool.hookX * scale, y: 26 + tool.hookY * scale, scale, tagWidth: clamp(main - 6, 170, 250) };
+      return { x: edge + (main - tool.width * scale) / 2 + tool.hookX * scale, y: 26 + tool.hookY * scale, scale, tagWidth: clamp(main - 6, 170, 250), from: edge, to: edge + main };
     }
     const column = width - edge * 2 - main - 10;
     const scale = fit(tool, column * 0.9, tall * 0.5, 0.35, 1.8);
-    const place = { x: edge + main + 10 + (column - tool.width * scale) / 2 + tool.hookX * scale, y: next + tool.hookY * scale, scale, tagWidth: column };
+    const place = { x: edge + main + 10 + (column - tool.width * scale) / 2 + tool.hookX * scale, y: next + tool.hookY * scale, scale, tagWidth: column, from: width - edge - column, to: width - edge };
     next += tool.height * scale + 132;
     return place;
   });

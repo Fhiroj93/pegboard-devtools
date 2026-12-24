@@ -1,0 +1,56 @@
+.file-drop {
+  position: relative;
+  display: grid;
+  min-height: 17rem;
+}
+.file-drop-ask {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+.file-drop-title {
+  font-family: var(--font-shoulders), "Arial Narrow", sans-serif;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-weight: 900;
+  line-height: 1;
+}
+.file-drop[data-filled] .file-drop-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-top: 1px solid var(--line);
+}
+.file-drop[data-filled] .file-drop-title {
+  font-size: 1.3rem;
+}
+.file-drop[data-over] {
+  color: var(--key-ink);
+  background: var(--key);
+}
+/* The picture lies on thin lines, so its empty parts can be seen. */
+.picture-tray {
+  display: grid;
+  place-items: center;
+  min-height: 14rem;
+  max-height: 34rem;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: repeating-linear-gradient(-45deg, var(--line) 0 1.5px, transparent 1.5px 8px);
+}
+.picture-tray img {
+  max-width: 100%;
+  max-height: 31rem;
+  object-fit: contain;
+  image-rendering: auto;
+}
+.picture-tray img[data-tiny] {
+  width: 128px;
+  height: auto;
+  image-rendering: pixelated;
+}

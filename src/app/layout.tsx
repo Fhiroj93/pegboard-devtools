@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GlyphSprite } from "@/components/board/glyph-sprite";
+import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { site } from "@/config/site";
 import { spotsScript } from "@/lib/board/spots-script";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <GlyphSprite />
         <Header />
         {children}
+        <Footer />
         <script dangerouslySetInnerHTML={{ __html: spotsScript }} />
       </body>
     </html>

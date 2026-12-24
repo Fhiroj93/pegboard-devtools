@@ -26,6 +26,8 @@ interface ToolInfo {
   words: string;
   /** Kinds of content that make sense in this tool. "Pass the result to" uses this. */
   accepts: readonly Kind[];
+  /** Its outline is painted on the board, but nobody has built it yet. */
+  planned?: true;
 }
 
 /**
@@ -189,6 +191,7 @@ export const tools = {
     group: "encode",
     words: "invisible characters zero width emoji codepoint utf-8 utf8 hidden homoglyph bom inspect",
     accepts: ["text"],
+    planned: true,
   },
   "text-binary": {
     name: "Hex and binary",
@@ -197,6 +200,7 @@ export const tools = {
     group: "encode",
     words: "ascii bytes utf-8 octal decimal hexdump encode decode convert",
     accepts: ["hex", "binary", "text"],
+    planned: true,
   },
   ids: {
     name: "UUID and more",
@@ -245,6 +249,7 @@ export const tools = {
     group: "make",
     words: "placeholder dummy text filler generate latin words",
     accepts: [],
+    planned: true,
   },
   timestamp: {
     name: "Timestamps",
@@ -269,6 +274,7 @@ export const tools = {
     group: "time",
     words: "calculator days between age duration countdown working business add subtract",
     accepts: ["date"],
+    planned: true,
   },
   compare: {
     name: "Compare texts",
@@ -309,6 +315,7 @@ export const tools = {
     group: "text",
     words: "count counter length words characters reading time bytes letters keyword density tweet",
     accepts: ["text", "markdown"],
+    planned: true,
   },
   colour: {
     name: "Colours",
@@ -325,6 +332,7 @@ export const tools = {
     group: "design",
     words: "cubic bezier animation transition timing function ease spring motion css",
     accepts: [],
+    planned: true,
   },
   shadow: {
     name: "Box shadow",
@@ -333,6 +341,7 @@ export const tools = {
     group: "design",
     words: "css border-radius corners rounded blur generator elevation",
     accepts: [],
+    planned: true,
   },
   image: {
     name: "Image resize",
@@ -341,6 +350,7 @@ export const tools = {
     group: "design",
     words: "compress shrink png jpeg jpg webp convert quality photo picture scale optimise optimize",
     accepts: ["image"],
+    planned: true,
   },
   subnet: {
     name: "Subnets",
@@ -349,6 +359,7 @@ export const tools = {
     group: "network",
     words: "cidr ip address netmask network mask broadcast hosts range ipv4 vpc split",
     accepts: ["ip"],
+    planned: true,
   },
   "http-status": {
     name: "HTTP status",
@@ -357,6 +368,7 @@ export const tools = {
     group: "network",
     words: "404 500 301 302 401 403 502 error code response server redirect meaning",
     accepts: ["http-status"],
+    planned: true,
   },
   chmod: {
     name: "chmod",
@@ -373,6 +385,7 @@ export const tools = {
     group: "network",
     words: "browser ua parser mozilla chrome device bot crawler detect",
     accepts: ["user-agent"],
+    planned: true,
   },
   env: {
     name: ".env compare",
@@ -381,17 +394,20 @@ export const tools = {
     group: "network",
     words: "dotenv environment variables config secrets missing keys diff example",
     accepts: ["env"],
+    planned: true,
   },
 } as const satisfies Record<string, ToolInfo>;
 
+/** Every letterform on the board, built or not. */
 export type ToolId = keyof typeof tools;
-export interface Tool extends ToolInfo {
-  id: ToolId;
-}
+/** The ones that have a page. */
+export type BuiltId = { [Id in ToolId]: (typeof tools)[Id] extends { planned: true } ? never : Id }[ToolId];
 
 export const toolIds = Object.keys(tools) as ToolId[];
-export const isToolId = (value: string): value is ToolId => Object.hasOwn(tools, value);
-export const getTool = (id: ToolId): Tool => ({ id, ...tools[id] });
-export const toolsIn = (group: Group) => toolIds.filter((id) => tools[id].group === group).map(getTool);
+export const isPlanned = (id: ToolId) => "planned" in tools[id];
+export const builtIds = toolIds.filter((id): id is BuiltId => !isPlanned(id));
+/** Is this the name of a tool that has a page? */
+export const isBuilt = (value: string): value is BuiltId => Object.hasOwn(tools, value) && !isPlanned(value as ToolId);
+export const toolsIn = (group: Group) => toolIds.filter((id) => tools[id].group === group);
 /** Tools that can continue with this kind of content. */
-export const toolsFor = (kind: Kind) => toolIds.filter((id) => (tools[id].accepts as readonly Kind[]).includes(kind));
+export const toolsFor = (kind: Kind) => builtIds.filter((id) => (tools[id].accepts as readonly Kind[]).includes(kind));

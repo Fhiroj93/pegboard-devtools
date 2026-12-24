@@ -2,6 +2,10 @@
   position: absolute;
   z-index: 30;
   inset: 0 0 auto;
+  /* The cord may swing past the edge of a phone. */
+  overflow-x: clip;
+}
+.site-header-words {
   display: flex;
   align-items: center;
   height: 64px;
@@ -24,14 +28,14 @@
   margin-left: auto;
   margin-right: 5.5rem;
 }
-.site-header nav > * {
+.site-header nav > :is(a, button) {
   display: flex;
   align-items: center;
   gap: 0.6rem;
   min-height: 44px;
   font-weight: 650;
 }
-.site-header nav > *:hover,
+.site-header nav > :is(a, button):hover,
 .wordmark:hover {
   text-decoration: underline;
   text-decoration-thickness: 3px;
@@ -104,7 +108,7 @@
 }
 
 @media (max-width: 759.98px) {
-  .site-header {
+  .site-header-words {
     height: 56px;
   }
   .site-header nav {

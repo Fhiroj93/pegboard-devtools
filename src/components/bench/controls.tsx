@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { useId, useRef, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
+import { useEarlyText } from "./use-early-text";
 
 interface ChoiceProps<T extends string> {
   label: string;
@@ -45,10 +46,13 @@ type FieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "onChange" | "valu
 /** One line of text with a label above it. `wrong` says what is wrong with it. */
 export function TextField({ label, value, onChange, mono, hint, wrong, className = "", ...rest }: FieldProps) {
   const id = useId();
+  const field = useRef<HTMLInputElement>(null);
+  useEarlyText(field, value, onChange);
   return (
     <div className={`field ${className}`}>
       <label htmlFor={id}>{label}</label>
       <input
+        ref={field}
         id={id}
         className={`tray ${mono ? "font-mono" : ""}`}
         value={value}
